@@ -1,0 +1,58 @@
+name: Build FortressGame
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "Build.bat"
+      - ".github/workflows/build.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "Build.bat"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-x86:
+    name: Windows x86 native build
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up MSVC x86 environment
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x86
+
+      - name: Compile gameserver.dll and injector.exe
+        shell: cmd
+        run: call Build.bat
+
+      - name: Verify build outputs
+        shell: pwsh
+        run: |
+          if (!(Test-Path "out/gameserver.dll")) { throw "gameserver.dll was not produced" }
+          if (!(Test-Path "out/injector.exe")) { throw "injector.exe was not produced" }
+          if (!(Test-Path "out/polish58-v1.built")) { throw "Build marker was not produced" }
+
+      - name: Package native binaries
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path package | Out-Null
+          Copy-Item out/gameserver.dll,out/injector.exe,out/polish58-v1.built package/
+          Compress-Archive -Path package/* -DestinationPath FortressGame-Windows-x86.zip
+
+      - name: Upload Windows build
+        uses: actions/upload-artifact@v4
+        with:
+          name: FortressGame-Windows-x86
+          path: FortressGame-Windows-x86.zip
+          if-no-files-found: error
+          retention-days: 14
