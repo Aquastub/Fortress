@@ -1044,7 +1044,7 @@ bool BuildingMaterialsFree(uintptr_t pc) {
 }
 
 bool CanBuildWithMaterials(uintptr_t pc, uintptr_t buildingClass) {
-    if (!engine::IsLive(pc) || !BuildingMaterialName(buildingClass)) return false;
+    if (!engine::IsLive(pc) || BuildingMaterialName(buildingClass).empty()) return false;
     if (At<uint8_t>(pc, PcBuildFreeBits) & 2) return true;
     uintptr_t material = BuildingMaterialDefinition(buildingClass);
     return material && CountItems(pc, material) >= 10;
