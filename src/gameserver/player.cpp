@@ -1003,6 +1003,8 @@ void RestoreDurability(uintptr_t pc, uintptr_t item, float wear) {
     SyncEntry(inventory,item);
 }
 
+int RemoveItems(uintptr_t pc, uintptr_t definition, int count);
+
 int CountItems(uintptr_t pc, uintptr_t definition) {
     uintptr_t inventory = At<uint32_t>(pc, PcWorldInventory);
     if (!inventory) return 0;
@@ -1013,6 +1015,46 @@ int CountItems(uintptr_t pc, uintptr_t definition) {
         if (item && !Stored(item) && At<uint32_t>(item, ItemEntry + EntryDefinition) == definition) count += At<int32_t>(item, ItemEntry + EntryCount);
     }
     return count;
+}
+
+// The building RPC supplies the actual player-build class (for example PBWA_W1_Solid_C).
+// Charge the same ten-unit standard used by Fortress-Backend's buildCosts table, against the
+// live authoritative inventory. The zone-leave snapshot then persists the exact remaining stock.
+std::string BuildingMaterialName(uintptr_t buildingClass) {
+    if (!engine::IsLive(buildingClass)) return "";
+    std::string path = engine::Describe(buildingClass);
+    std::transform(path.begin(), path.end(), path.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+    if (path.find("/game/building/actorblueprints/player/") == std::string::npos) return "";
+    if (path.find("/wood/") != std::string::npos) return "wood";
+    if (path.find("/stone/") != std::string::npos || path.find("/brick/") != std::string::npos) return "stone";
+    if (path.find("/metal/") != std::string::npos) return "metal";
+    return "";
+}
+
+static uintptr_t BuildingMaterialDefinition(uintptr_t buildingClass) {
+    const std::string material = BuildingMaterialName(buildingClass);
+    if (material == "wood") return engine::Load(L"/Game/Loot/ResourcePickups/WoodItemData.WoodItemData");
+    if (material == "stone") return engine::Load(L"/Game/Loot/ResourcePickups/StoneItemData.StoneItemData");
+    if (material == "metal") return engine::Load(L"/Game/Loot/ResourcePickups/MetalItemData.MetalItemData");
+    return 0;
+}
+
+bool BuildingMaterialsFree(uintptr_t pc) {
+    return engine::IsLive(pc) && (At<uint8_t>(pc, PcBuildFreeBits) & 2);
+}
+
+bool CanBuildWithMaterials(uintptr_t pc, uintptr_t buildingClass) {
+    if (!engine::IsLive(pc) || BuildingMaterialName(buildingClass).empty()) return false;
+    if (At<uint8_t>(pc, PcBuildFreeBits) & 2) return true;
+    uintptr_t material = BuildingMaterialDefinition(buildingClass);
+    return material && CountItems(pc, material) >= 10;
+}
+
+bool ChargeBuildingMaterials(uintptr_t pc, uintptr_t buildingClass) {
+    if (!engine::IsLive(pc)) return false;
+    if (At<uint8_t>(pc, PcBuildFreeBits) & 2) return true;
+    uintptr_t material = BuildingMaterialDefinition(buildingClass);
+    return material && RemoveItems(pc, material, 10) == 10;
 }
 
 // The pawn spawns in stasis (no movement, "WAITING TO START..."), and the server code that lets players go when the

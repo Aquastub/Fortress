@@ -8,6 +8,7 @@
 namespace backend {
 bool LocalAddress();
 void Post(const std::wstring& path, const std::string& json, std::function<void(int status, const std::string& body)> done);
+void Put(const std::wstring& path, const std::string& json, std::function<void(int status, const std::string& body)> done);
 void Get(const std::wstring& path, std::function<void(int status, const std::string& body)> done);
 std::string AccountId(uintptr_t pc);      // the player's account id from its player state's unique net id, or ""
 std::string ZoneInstanceId();             // the game mode's zone instance id (the ?zoneid JSON), or ""
