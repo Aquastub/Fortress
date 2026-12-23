@@ -1039,6 +1039,10 @@ static uintptr_t BuildingMaterialDefinition(uintptr_t buildingClass) {
     return 0;
 }
 
+bool BuildingMaterialsFree(uintptr_t pc) {
+    return engine::IsLive(pc) && (At<uint8_t>(pc, PcBuildFreeBits) & 2);
+}
+
 bool CanBuildWithMaterials(uintptr_t pc, uintptr_t buildingClass) {
     if (!engine::IsLive(pc) || !BuildingMaterialName(buildingClass)) return false;
     if (At<uint8_t>(pc, PcBuildFreeBits) & 2) return true;
