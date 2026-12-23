@@ -732,7 +732,7 @@ void AfterEvent(int event,uintptr_t object,uintptr_t function,void* params) {
         if(account.size()==32 && !material.empty()) {
             // The backend route is the profile-level ledger. The live inventory was charged above;
             // the ordered zone snapshot later writes that exact balance rather than charging twice.
-            const std::string body="{\\\"accountId\\\":\\\""+account+"\\\",\\\"placed\\\":[{\\\"name\\\":\\\"itemdata.wall_"+material+"\\\",\\\"cost\\\":{\\\""+material+"\\\":10}}]}";
+            const std::string body="{\"accountId\":\""+account+"\",\"placed\":[{\"name\":\"itemdata.wall_"+material+"\",\"cost\":{\""+material+"\":10}}]}";
             backend::Put(L"/fortnite/api/game/v2/ot65/zone/build",body,[](int status,const std::string& response){
                 if(status!=200) LOG("building: backend cost ledger returned HTTP %d: %s",status,response.substr(0,180).c_str());
             });
