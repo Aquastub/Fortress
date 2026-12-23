@@ -1,0 +1,217 @@
+{
+  "source": "OT65-Hero-Scan.zip plus OT65-Full-Asset-List.txt",
+  "candidates": [
+    {
+      "id": "commando_1__raw43_SK_M_Med_Soldier_Map",
+      "class": "commando",
+      "gender": 1,
+      "package": "FortniteGame/Content/Characters/Player/Male/Medium/Bodies/M_Med_Soldier_01/Meshes/SK_M_Med_Soldier_Map.uasset",
+      "bytes": 1872490,
+      "sha256": "fa4e8f380bc0b85a79adab4b10719c8775ad55ca562d9361c5ce3df330cd390f",
+      "headMode": "combined",
+      "evidence": "head/helmet materials are present",
+      "packageNameReferences": [
+        "/Game/Characters/Player/Male/Male_Avg_Base/Fortnite_M_Avg_Player_Skeleton",
+        "/Game/Characters/Player/Male/Medium/Bodies/M_Med_Soldier_01/Materials/M_M_Med_Soldier_01",
+        "/Game/Characters/Player/Male/Medium/Bodies/M_Med_Soldier_01/Meshes/SK_M_Med_Soldier_Map",
+        "/Game/Characters/Player/Male/Medium/Heads/Hats/M_Med_Commando_01/Materials/M_Med_Helmet",
+        "/Game/Characters/Player/Male/Medium/Heads/M_Med_Head_01/Materials/Eye12",
+        "/Game/Characters/Player/Male/Medium/Heads/M_Med_Head_01/Materials/M_Med_Head_01_Inst"
+      ],
+      "fallback": "commando_1_M_Med_Soldier_01_M_M_Head_01",
+      "status": "automatic candidate, runtime checks required"
+    },
+    {
+      "id": "outlander_1__raw43_SK_Small_Scavenger_Map",
+      "class": "outlander",
+      "gender": 1,
+      "package": "FortniteGame/Content/Characters/Player/Male/LegacyAssets/Ectomorph/Bodies/M_Ecto_Clubkid/Meshes/SK_Small_Scavenger_Map.uasset",
+      "bytes": 1330909,
+      "sha256": "a342ac2c2ac652af9733ee31a7771b6f880d18f72633fa83c49364aa1c6e11c2",
+      "headMode": "combined",
+      "evidence": "legacy head and eye materials are present",
+      "packageNameReferences": [
+        "/Game/Characters/Player/Male/LegacyAssets/Ectomorph/Bodies/M_Ecto_Clubkid/Materials/M_Avg_Legs_Clubkid_01_INST",
+        "/Game/Characters/Player/Male/LegacyAssets/Ectomorph/Bodies/M_Ecto_Clubkid/Materials/M_Avg_Torso_Clubkid_01_INST",
+        "/Game/Characters/Player/Male/LegacyAssets/Ectomorph/Bodies/M_Ecto_Clubkid/Meshes/SK_Small_Scavenger_Map",
+        "/Game/Characters/Player/Male/LegacyAssets/Ectomorph/Heads/M_Ecto_Head_04/Materials/BrownEye",
+        "/Game/Characters/Player/Male/LegacyAssets/Ectomorph/Heads/M_Ecto_Head_04/Materials/M_Avg_Head_Head4",
+        "/Game/Characters/Player/Male/Male_Avg_Base/Fortnite_M_Avg_Player_Skeleton"
+      ],
+      "fallback": "outlander_1_M_S_Clubkid_M_S_Head_04",
+      "status": "automatic candidate, runtime checks required"
+    },
+    {
+      "id": "ninja_1__raw43_SK_M_Small_Ninja_Map",
+      "class": "ninja",
+      "gender": 1,
+      "package": "FortniteGame/Content/Characters/Player/Male/LegacyAssets/Ectomorph/Bodies/M_Ecto_Karate_01/Meshes/SK_M_Small_Ninja_Map.uasset",
+      "bytes": 1644841,
+      "sha256": "14623489319f082f8f5d6b10b8321ca3ef568c48ce97d0da6c84c374e7bafb29",
+      "headMode": "combined",
+      "evidence": "legacy head and eye materials are present",
+      "packageNameReferences": [
+        "/Game/Characters/Player/Male/LegacyAssets/Ectomorph/Bodies/M_Ecto_Karate_01/Materials/M_Avg_Legs_Karate_01_INST",
+        "/Game/Characters/Player/Male/LegacyAssets/Ectomorph/Bodies/M_Ecto_Karate_01/Materials/M_Avg_Torso_Karate_01_INST",
+        "/Game/Characters/Player/Male/LegacyAssets/Ectomorph/Bodies/M_Ecto_Karate_01/Meshes/SK_M_Small_Ninja_Map",
+        "/Game/Characters/Player/Male/LegacyAssets/Ectomorph/Heads/M_Ecto_Head_12/Materials/BrownEye2",
+        "/Game/Characters/Player/Male/LegacyAssets/Ectomorph/Heads/M_Ecto_Head_12/Materials/M_Avg_Head_Head12",
+        "/Game/Characters/Player/Male/Male_Avg_Base/Fortnite_M_Avg_Player_Skeleton"
+      ],
+      "fallback": "ninja_1_M_S_Karate_M_S_Head_12",
+      "status": "automatic candidate, runtime checks required"
+    },
+    {
+      "id": "constructor_1__raw43_SK_M_LRG_Technician_Map",
+      "class": "constructor",
+      "gender": 1,
+      "package": "FortniteGame/Content/Characters/Player/Male/Large/Bodies/M_Lrg_Technician_01/Meshes/SK_M_LRG_Technician_Map.uasset",
+      "bytes": 1431235,
+      "sha256": "59e1f575d8e1d955fec3363893064726e7ebc2e34599c4d436a60973cb07267b",
+      "headMode": "combined",
+      "evidence": "head and hat materials are present",
+      "packageNameReferences": [
+        "/Game/Characters/Player/Male/Large/Bodies/M_Lrg_Technician_01/Materials/M_M_Lrg_Technitian_01",
+        "/Game/Characters/Player/Male/Large/Bodies/M_Lrg_Technician_01/Materials/M_M_Lrg_Technitian_Backpack_01",
+        "/Game/Characters/Player/Male/Large/Bodies/M_Lrg_Technician_01/Meshes/SK_M_LRG_Technician_Map",
+        "/Game/Characters/Player/Male/Large/Heads/Materials/M_Lrg_Head_01",
+        "/Game/Characters/Player/Male/Large/Heads/Materials/M_M_Lrg_Technitian_Hat_01",
+        "/Game/Characters/Player/Male/Male_Avg_Base/Fortnite_M_Avg_Player_Skeleton",
+        "/Game/Characters/Player/Male/Medium/Heads/M_Med_Head_01/Materials/Eye12"
+      ],
+      "fallback": "constructor_1_M_L_Technician_01_M_L_Head_01",
+      "status": "automatic candidate, runtime checks required"
+    },
+    {
+      "id": "outlander_2__raw43_F_SML_Outlander_01",
+      "class": "outlander",
+      "gender": 2,
+      "package": "FortniteGame/Content/Characters/Player/Female/Small/Bodies/F_SML_Outlander_01/Mesh/F_SML_Outlander_01.uasset",
+      "bytes": 1486928,
+      "sha256": "f23e4275ce73e19bc457f2b1dcf74f9a058ced8948b091bc563cb1e351535304",
+      "headMode": "separate",
+      "evidence": "body, backpack, waist and wrist materials; no head material identified",
+      "packageNameReferences": [
+        "/Game/Characters/Player/Female/Small/Bodies/F_SML_Outlander_01/Materials/M_F_SML_Outlander_01",
+        "/Game/Characters/Player/Female/Small/Bodies/F_SML_Outlander_01/Materials/M_F_SML_Outlander_01_WaistFlair",
+        "/Game/Characters/Player/Female/Small/Bodies/F_SML_Outlander_01/Materials/M_F_SML_Outlander_BackPack",
+        "/Game/Characters/Player/Female/Small/Bodies/F_SML_Outlander_01/Materials/M_F_SML_Outlander_WristDevice",
+        "/Game/Characters/Player/Female/Small/Bodies/F_SML_Outlander_01/Mesh/F_SML_Outlander_01",
+        "/Game/Characters/Player/Female/Small/Bodies/F_SML_Outlander_01/Mesh/F_SML_Outlander_01_Physics",
+        "/Game/Characters/Player/Male/Male_Avg_Base/Fortnite_M_Avg_Player_Skeleton"
+      ],
+      "fallback": "outlander_2_F_SML_Outlander_F_S_Outlander_02_Head_01",
+      "status": "automatic candidate, runtime checks required"
+    },
+    {
+      "id": "constructor_1__raw43_Player_Large_Apose",
+      "class": "constructor",
+      "gender": 1,
+      "package": "FortniteGame/Content/Characters/Player/Male/Male_Avg_Base/MPR/Player_Large_Apose.uasset",
+      "bytes": 638665,
+      "sha256": "67a4eff91b78c677e60ada76cd091b814db25eeaa5f7d302557170b3c50be02a",
+      "headMode": "combined",
+      "evidence": "single placeholder material; combined head inferred, needs rendering",
+      "packageNameReferences": [
+        "/Game/Characters/Player/Male/Male_Avg_Base/Fortnite_M_Avg_Player_Skeleton",
+        "/Game/Characters/Player/Male/Male_Avg_Base/MPR/Player_Large_Apose",
+        "/Game/Characters/Player/Male/Male_Avg_Base/MPR/Player_Large_Apose_PhysicsAsset",
+        "/Game/Characters/Player/Male/Male_Avg_Base/MPR/lambert1"
+      ],
+      "fallback": "constructor_1_MPR_SK_L_MALE_Base_M_L_Head_01",
+      "status": "automatic candidate, runtime checks required"
+    },
+    {
+      "id": "ninja_1__raw43_Player_Small_Apose",
+      "class": "ninja",
+      "gender": 1,
+      "package": "FortniteGame/Content/Characters/Player/Male/Male_Avg_Base/MPR/Player_Small_Apose.uasset",
+      "bytes": 638825,
+      "sha256": "31b126aa6c4ca5763a627dfe861273074c5563c2a7ae37cf91433069717823f9",
+      "headMode": "combined",
+      "evidence": "single placeholder material; combined head inferred, needs rendering",
+      "packageNameReferences": [
+        "/Game/Characters/Player/Male/Male_Avg_Base/Fortnite_M_Avg_Player_Skeleton",
+        "/Game/Characters/Player/Male/Male_Avg_Base/MPR/Player_Small_Apose",
+        "/Game/Characters/Player/Male/Male_Avg_Base/MPR/Player_Small_Apose_PhysicsAsset",
+        "/Game/Characters/Player/Male/Male_Avg_Base/MPR/lambert1"
+      ],
+      "fallback": "ninja_1_MPR_SK_S_MALE_Base_S_M_Ninja_04_Head_01",
+      "status": "automatic candidate, runtime checks required"
+    },
+    {
+      "id": "commando_2__raw43_SK_Female_Commando_Cine",
+      "class": "commando",
+      "gender": 2,
+      "package": "FortniteGame/Content/Characters/Player/Female/Medium/Bodies/F_Med_Soldier_01/Meshes/SK_Female_Commando_Cine.uasset",
+      "bytes": 3403768,
+      "sha256": "e4ee20c7edb280efb88f8c0f8e593dc6d612446aba13a4ec208dd9dcefc9373b",
+      "headMode": "combined",
+      "evidence": "dedicated cinematic skeleton and facial materials; strict bone-map guard, likely fallback",
+      "packageNameReferences": [
+        "/Game/Characters/Player/Common/Eyes/Materials/Eyeshadow",
+        "/Game/Characters/Player/Common/Mouth/Materials/Common_Mouth_CINE",
+        "/Game/Characters/Player/Female/Medium/Bodies/F_MED_Commando_01/Materials/F_MED_Commando_01",
+        "/Game/Characters/Player/Female/Medium/Bodies/F_MED_Commando_01/Materials/F_MED_Commando_Glasses_01",
+        "/Game/Characters/Player/Female/Medium/Bodies/F_MED_Commando_01/Materials/F_MED_Commando_Hair_01",
+        "/Game/Characters/Player/Female/Medium/Bodies/F_MED_Commando_01/Materials/F_MED_Commando_Head_01",
+        "/Game/Characters/Player/Female/Medium/Bodies/F_Med_Soldier_01/Meshes/SK_Female_Commando_Cine",
+        "/Game/Characters/Player/Female/Medium/Bodies/F_Med_Soldier_01/Meshes/SK_Female_Commando_Cine_Skeleton",
+        "/Game/Characters/Player/Female/Medium/Master_Skeleton/F_Med_Physics",
+        "/Game/Characters/Player/Female/Small/Heads/F_SML_Head_99/Materials/Cornea",
+        "/Game/Characters/Player/Male/Large/Heads/Materials/Eye",
+        "/Game/Characters/Player/Male/Medium/Bodies/M_Med_Soldier_04/Materials/M_Med_Soldier_Grenade"
+      ],
+      "fallback": "commando_2_F_Med_Soldier_01_F_Med_Head1",
+      "status": "automatic candidate, runtime checks required"
+    },
+    {
+      "package": "FortniteGame/Content/Marketing_Screenshots/Characters/SK_Male_Small_Ninja_03.uasset",
+      "status": "not activated; package absent from extracted scan, head/material/rig evidence unavailable"
+    }
+  ],
+  "phantom": {
+    "package": "FortniteGame/Content/CharClassTest/Classes/Class_Phantom.uasset",
+    "bytes": 1487,
+    "sha256": "ce53db075b2904b02b129ee693bbd1a58f3d08f2224e1884e79d65276725a39e",
+    "strings": [
+      "None",
+      "/Game/CharClassTest/Classes/Class_Phantom",
+      "/Script/CoreUObject",
+      "/Script/FortniteGame",
+      "ArrayProperty",
+      "ByteProperty",
+      "Class",
+      "Class_Phantom",
+      "Description",
+      "DisplayName",
+      "DrawAs",
+      "ESlateBrushDrawType",
+      "ESlateBrushDrawType::NoDrawType",
+      "ESlateBrushImageType",
+      "ESlateBrushImageType::NoImage",
+      "FortHeroType",
+      "IconBrush",
+      "ImageSize",
+      "ImageType",
+      "None",
+      "ObjectProperty",
+      "Outfits_Female",
+      "Outfits_Male",
+      "Package",
+      "ResourceObject",
+      "SlateBrush",
+      "StrProperty",
+      "StructProperty",
+      "TextProperty",
+      "Vector2D",
+      "martial",
+      "Phantom",
+      "7B392AC049942511F123F59212682EAA",
+      "Test Phantom",
+      "A769A9904AD291BACC0DC783E22E1B21",
+      "A hit and run melee class focused on making enemies vulnerable and exploiting their vulnerability."
+    ],
+    "status": "FortHeroType test asset; independent ability kits, specializations, recruitment UI and progression unverified; not enabled as independent class"
+  }
+}

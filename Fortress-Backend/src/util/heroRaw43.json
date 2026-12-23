@@ -1,0 +1,67 @@
+{
+  "commando_1__raw43_SK_M_Med_Soldier_Map": {
+    "mesh": "/Game/Characters/Player/Male/Medium/Bodies/M_Med_Soldier_01/Meshes/SK_M_Med_Soldier_Map.SK_M_Med_Soldier_Map",
+    "fallback": "commando_1_M_Med_Soldier_01_M_M_Head_01",
+    "combined": true
+  },
+  "outlander_1__raw43_SK_Small_Scavenger_Map": {
+    "mesh": "/Game/Characters/Player/Male/LegacyAssets/Ectomorph/Bodies/M_Ecto_Clubkid/Meshes/SK_Small_Scavenger_Map.SK_Small_Scavenger_Map",
+    "fallback": "outlander_1_M_S_Clubkid_M_S_Head_04",
+    "combined": true
+  },
+  "ninja_1__raw43_SK_M_Small_Ninja_Map": {
+    "mesh": "/Game/Characters/Player/Male/LegacyAssets/Ectomorph/Bodies/M_Ecto_Karate_01/Meshes/SK_M_Small_Ninja_Map.SK_M_Small_Ninja_Map",
+    "fallback": "ninja_1_M_S_Karate_M_S_Head_12",
+    "combined": true
+  },
+  "constructor_1__raw43_SK_M_LRG_Technician_Map": {
+    "mesh": "/Game/Characters/Player/Male/Large/Bodies/M_Lrg_Technician_01/Meshes/SK_M_LRG_Technician_Map.SK_M_LRG_Technician_Map",
+    "fallback": "constructor_1_M_L_Technician_01_M_L_Head_01",
+    "combined": true
+  },
+  "outlander_2__raw43_F_SML_Outlander_01": {
+    "mesh": "/Game/Characters/Player/Female/Small/Bodies/F_SML_Outlander_01/Mesh/F_SML_Outlander_01.F_SML_Outlander_01",
+    "fallback": "outlander_2_F_SML_Outlander_F_S_Outlander_02_Head_01",
+    "combined": false
+  },
+  "constructor_1__raw43_Player_Large_Apose": {
+    "mesh": "/Game/Characters/Player/Male/Male_Avg_Base/MPR/Player_Large_Apose.Player_Large_Apose",
+    "fallback": "constructor_1_MPR_SK_L_MALE_Base_M_L_Head_01",
+    "combined": true
+  },
+  "ninja_1__raw43_Player_Small_Apose": {
+    "mesh": "/Game/Characters/Player/Male/Male_Avg_Base/MPR/Player_Small_Apose.Player_Small_Apose",
+    "fallback": "ninja_1_MPR_SK_S_MALE_Base_S_M_Ninja_04_Head_01",
+    "combined": true
+  },
+  "commando_2__raw43_SK_Female_Commando_Cine": {
+    "mesh": "/Game/Characters/Player/Female/Medium/Bodies/F_Med_Soldier_01/Meshes/SK_Female_Commando_Cine.SK_Female_Commando_Cine",
+    "fallback": "commando_2_F_Med_Soldier_01_F_Med_Head1",
+    "combined": true
+  },
+  "outlander_2__artsy61_ClassicOutlander": {
+    "mesh": "/Game/Characters/Player/Female/Small/Bodies/F_SML_Outlander_02/Mesh/SK_F_OutClassic02.SK_F_OutClassic02",
+    "fallback": "outlander_2_F_SML_Outlander_F_S_Outlander_02_Head_01",
+    "combined": false
+  },
+  "commando_2__artsy61_ClassicRamirez": {
+    "mesh": "/Game/Characters/Player/Female/Medium/Bodies/F_Med_Soldier_01/Meshes/F_Med_Classic61.F_Med_Classic61",
+    "fallback": "commando_2_F_Med_Soldier_01_F_Med_Head1",
+    "combined": true
+  },
+  "constructor_1__artsy62_ClassicConstructor": {
+    "mesh": "/Game/Characters/Player/Male/Large/Bodies/M_Lrg_Constructor_01/Mesh/SK_M_LRG_Classic62_____.SK_M_LRG_Classic62_____",
+    "fallback": "constructor_1_M_L_Constructor_01_M_L_Head_01",
+    "combined": true
+  },
+  "ninja_1__artsy62_ProtoNinja": {
+    "mesh": "/Game/Characters/Player/Male/LegacyAssets/Ectomorph/Bodies/M_Ecto_Karate_01/Meshes/M_S_Nin62_.M_S_Nin62_",
+    "fallback": "ninja_1_M_S_Karate_M_S_Head_Ninja_01",
+    "combined": false
+  },
+  "outlander_1__artsy62_ProtoClubkid": {
+    "mesh": "/Game/Characters/Player/Male/LegacyAssets/Ectomorph/Bodies/M_Ecto_Clubkid/Meshes/SK_S_ProtoClub6.SK_S_ProtoClub6",
+    "fallback": "outlander_1_M_S_Clubkid_M_S_Head_04",
+    "combined": false
+  }
+}

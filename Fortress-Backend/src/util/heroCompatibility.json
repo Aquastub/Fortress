@@ -1,0 +1,37 @@
+{
+  "quarantined": [
+    "commando_1_M_M_Body_01_M_M_Head_01",
+    "commando_1_M_M_Body_01_M_M_Head_02",
+    "commando_1_M_M_Body_01_M_M_Head_03",
+    "commando_1_M_M_Body_01_M_M_Head_05",
+    "ninja_1_M_Sml_Ninja_03_S_M_Head_99",
+    "ninja_1_M_Sml_Ninja_04_S_M_Head_99",
+    "ninja_2_F_S_Phantom_F_S_Head99",
+    "outlander_2_F_SML_Outlander_F_S_Head99",
+    "outlander_2_F_SML_Scavenger_F_S_Head99"
+  ],
+  "conditionalPrototypes": [
+    "constructor_1_M_S_Construction_M_S_Head_04",
+    "constructor_2_F_S_Construction_F_S_Head11",
+    "constructor_2_F_S_Construction3_F_S_Head11",
+    "ninja_1_M_S_Ninja_M_S_Head_04",
+    "ninja_1_M_S_Ninja_M_S_Head_07",
+    "ninja_1_M_S_Ninja_M_S_Head_12",
+    "ninja_1_M_S_Karate_M_S_Head_04",
+    "ninja_1_M_S_Karate_M_S_Head_07",
+    "ninja_1_M_S_Karate_M_S_Head_12",
+    "ninja_1_M_Sml_Ninja_03_S_M_Ninja_04_Head_01",
+    "outlander_2_F_SML_Scavenger_F_S_Outlander_02_Head_01",
+    "constructor_1_M_S_Construction_M_S_Head_07",
+    "constructor_1_M_S_Construction_M_S_Head_12",
+    "constructor_2_F_S_Construction_F_S_Head12",
+    "constructor_2_F_S_Construction_F_S_Head13",
+    "constructor_2_F_S_Construction_F_S_Head6",
+    "constructor_2_F_S_Construction_F_S_Head9",
+    "constructor_2_F_S_Construction3_F_S_Head12",
+    "constructor_2_F_S_Construction3_F_S_Head13",
+    "constructor_2_F_S_Construction3_F_S_Head6",
+    "constructor_2_F_S_Construction3_F_S_Head9",
+    "outlander_2_F_S_PartyGown_F_S_Head11"
+  ]
+}

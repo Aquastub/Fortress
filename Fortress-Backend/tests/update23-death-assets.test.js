@@ -1,0 +1,7 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const {candidates}=require('../../tools/death-assets');
+test('original death animation index admits only MainPlayer death candidate assets, prioritizing montages',()=>{
+const entries=['FortniteGame/Content/Animation/Game/MainPlayer/Sequences/Player_Death_01.uasset','FortniteGame/Content/Animation/Game/MainPlayer/Montages/Player_Death_Montage.uasset','FortniteGame/Content/Animation/Game/MainPlayer/Montages/Player_Death_Menu.uasset','FortniteGame/Content/Animation/Game/Enemies/Husk/Husk_Death.uasset','FortniteGame/Content/Animation/Game/MainPlayer/Montages/Player_Idle.uasset'].map(name=>({name}));assert.deepEqual(candidates(entries),['/Game/Animation/Game/MainPlayer/Montages/Player_Death_Montage.Player_Death_Montage','/Game/Animation/Game/MainPlayer/Sequences/Player_Death_01.Player_Death_01']);});
+test('death candidates cover original Characters and Abilities/Player folders without enemy or revive assets',()=>{
+ const input=['FortniteGame/Content/Characters/Player/Male/Animations/Player_Die_01.uasset','FortniteGame/Content/Abilities/Player/Generic/Death/AM_Death.uasset','FortniteGame/Content/Characters/Enemies/Husk_Death.uasset','FortniteGame/Content/Animation/Game/MainPlayer/Player_Death_Revive.uasset'].map(name=>({name}));
+ assert.deepEqual(candidates(input),['/Game/Abilities/Player/Generic/Death/AM_Death.AM_Death','/Game/Characters/Player/Male/Animations/Player_Die_01.Player_Die_01']);
+});

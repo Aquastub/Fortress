@@ -1,0 +1,82 @@
+{
+  "F_L_Constructor_01_Head_01": {
+    "skin": "F_SkinColor_06",
+    "hair": "HairColor_01"
+  },
+  "F_Med_Head1": {
+    "skin": "F_SkinColor_06",
+    "hair": "HairColor_01"
+  },
+  "F_S_Head11": {
+    "skin": "F_SkinColor_04",
+    "hair": "HairColor_01"
+  },
+  "F_S_Head12": {
+    "skin": "F_SkinColor_04",
+    "hair": "HairColor_01"
+  },
+  "F_S_Head13": {
+    "skin": "F_SkinColor_04",
+    "hair": "HairColor_01"
+  },
+  "F_S_Head6": {
+    "skin": "F_SkinColor_04",
+    "hair": "HairColor_01"
+  },
+  "F_S_Head9": {
+    "skin": "F_SkinColor_04",
+    "hair": "HairColor_01"
+  },
+  "F_S_Head99": {
+    "skin": "F_SkinColor_04",
+    "hair": "HairColor_01"
+  },
+  "F_S_Outlander_02_Head_01": {
+    "skin": "F_SkinColor_04",
+    "hair": "HairColor_01"
+  },
+  "M_S_Head_04": {
+    "skin": "M_SkinColor_03",
+    "hair": "HairColor_04"
+  },
+  "M_S_Head_07": {
+    "skin": "M_SkinColor_08",
+    "hair": "HairColor_01"
+  },
+  "M_S_Head_12": {
+    "skin": "M_SkinColor_04",
+    "hair": "HairColor_02"
+  },
+  "M_S_Head_Ninja_01": {
+    "skin": "M_SkinColor_04",
+    "hair": "HairColor_02"
+  },
+  "M_L_Head_01": {
+    "skin": "M_SkinColor_05",
+    "hair": "HairColor_01"
+  },
+  "M_M_Head_01": {
+    "skin": "M_SkinColor_04",
+    "hair": "HairColor_01"
+  },
+  "M_M_Head_02": {
+    "skin": "M_SkinColor_04",
+    "hair": "HairColor_01"
+  },
+  "M_M_Head_03": {
+    "skin": "M_SkinColor_04",
+    "hair": "HairColor_01"
+  },
+  "M_M_Head_05": {
+    "skin": "M_SkinColor_04",
+    "hair": "HairColor_01"
+  },
+  "S_M_Head_99": {
+    "skin": "M_SkinColor_04",
+    "hair": "HairColor_01"
+  },
+  "S_M_Ninja_04_Head_01": {
+    "skin": "M_SkinColor_04",
+    "hair": "HairColor_01"
+  }
+}

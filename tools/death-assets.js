@@ -1,0 +1,8 @@
+// Read-only enumeration of original OT6.5 player death animation candidates. No game/save files are written.
+const fs=require('fs'),path=require('path'),pak=require('./pak');
+function candidates(entries){
+ const paths=entries.map(e=>e.name).filter(n=>/^FortniteGame\/Content\//i.test(n)&&/\.uasset$/i.test(n));
+ return [...new Set(paths.filter(n=>/(?:^|\/)(?:Animation|Animations|Characters|Abilities\/Player)\//i.test(n)&&!/(?:\/(?:enemies|npc|npcs|husk|weapons|menu|camera|effects|sound|sounds|animals|wildlife)\/|_menu|revive|dbno|downed|recovery|particle|ragdollterminate)/i.test(n)).filter(n=>{const b=path.posix.basename(n,'.uasset');return /death|dying|_die|^die/i.test(b);}).map(n=>{const pkg=n.replace(/^FortniteGame\/Content\//i,'/Game/').replace(/\.uasset$/i,'');return pkg+'.'+path.posix.basename(pkg);}))].sort((a,b)=>Number(/MainPlayer/i.test(b))-Number(/MainPlayer/i.test(a))||Number(/montage/i.test(b))-Number(/montage/i.test(a))||a.localeCompare(b)).slice(0,256);
+}
+if(require.main===module){const [dir,out]=process.argv.slice(2);let entries=[];try{for(const n of fs.readdirSync(dir)){if(!/\.pak$/i.test(n)||/_p\.pak$/i.test(n))continue;let fd;try{fd=fs.openSync(path.join(dir,n),'r');entries.push(...pak.readIndex(fd).entries);}catch(e){console.error('death assets: skipped '+n+': '+e.message);}finally{if(fd!==undefined)fs.closeSync(fd);}}const list=candidates(entries);fs.writeFileSync(out,list.join('\n')+(list.length?'\n':''),'utf8');console.log('death assets: '+list.length+' original player animation candidates');}catch(e){console.error('death assets: '+e.message);try{fs.writeFileSync(out,'');}catch{}process.exitCode=1;}}
+module.exports={candidates};

@@ -1,0 +1,21 @@
+# Local backend state and credentials
+/Fortress-Backend/data/
+/Fortress-Backend/.env
+.env
+.env.*
+!.env.example
+# Installed dependencies
+node_modules/
+# Generated Windows builds, local reports, and logs
+/out/
+*.obj
+*.pdb
+*.ilk
+*.log
+# Local IDE and OS files
+.vs/
+.vscode/
+__pycache__/
+*.pyc
+Thumbs.db
+.DS_Store
