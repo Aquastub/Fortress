@@ -1,0 +1,36 @@
+name: Extract Fortress source
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/extract-fortress.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Extract project files
+        run: |
+          test -f Fortress.zip
+          unzip -oq Fortress.zip -d .
+          rm .github/workflows/extract-fortress.yml
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No extracted changes to commit."
+          else
+            git commit -m "Extract Fortress project files"
+            git push
+          fi
