@@ -237,6 +237,7 @@ bool ReleaseStasis(uintptr_t pawn);  // true if the pawn was in stasis
 void OnPickup(uintptr_t effect);
 void OnExecuteItem(uintptr_t pc, const void* guid);
 std::string BuildingMaterialName(uintptr_t buildingClass);
+bool BuildingMaterialsFree(uintptr_t pc);
 bool CanBuildWithMaterials(uintptr_t pc, uintptr_t buildingClass);
 bool ChargeBuildingMaterials(uintptr_t pc, uintptr_t buildingClass);
 void OnHudEnterState();
