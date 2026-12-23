@@ -123,7 +123,7 @@ struct ProfileQueue {
 };
 void Dispatch(const std::wstring& path, std::function<void()> job) {
     const bool ordered = path.find(L"/ot65/loadout/") != std::wstring::npos ||
-        path.find(L"/ot65/zone/leave") != std::wstring::npos ||
+        path.find(L"/ot65/zone/leave") != std::wstring::npos || path.find(L"/ot65/zone/build") != std::wstring::npos ||
         path.find(L"/ot65/mission/end") != std::wstring::npos ||
         path.find(L"/ot65/outpost/") != std::wstring::npos ||
         path.find(L"/ot65/region-access/") != std::wstring::npos;
@@ -137,6 +137,14 @@ void Post(const std::wstring& path, const std::string& json, std::function<void(
     Dispatch(path, [path, json, done] {
         std::string response;
         int status = Request(L"POST", path, json, response);
+        if (done) done(status, response);
+    });
+}
+
+void Put(const std::wstring& path, const std::string& json, std::function<void(int, const std::string&)> done) {
+    Dispatch(path, [path, json, done] {
+        std::string response;
+        int status = Request(L"PUT", path, json, response);
         if (done) done(status, response);
     });
 }
