@@ -236,6 +236,9 @@ void ListItems();                 // `items`: this copy's player's inventory, he
 bool ReleaseStasis(uintptr_t pawn);  // true if the pawn was in stasis
 void OnPickup(uintptr_t effect);
 void OnExecuteItem(uintptr_t pc, const void* guid);
+std::string BuildingMaterialName(uintptr_t buildingClass);
+bool CanBuildWithMaterials(uintptr_t pc, uintptr_t buildingClass);
+bool ChargeBuildingMaterials(uintptr_t pc, uintptr_t buildingClass);
 void OnHudEnterState();
 void Give(const std::wstring& path, int count, bool everyone = false);  // `give <path> [count] [all]`
 void GrantAbilities();  // grants jump, sprint, interact and consumables even if the pawn has abilities
