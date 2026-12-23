@@ -173,7 +173,7 @@ namespace {
 enum Event { kNone, kMatchState, kRestartPlayer, kHudEnterState, kPickup, kExecuteItem, kConsoleCommand, kWorldTick,
              kHudZoneCompleted, kCraftRequest, kDisassembleRequest, kSwapRequest, kEquipRequest, kBuildingDamaged,
              kLeaveZone, kLeaveOutpost, kLeaveOutpostConfirmed, kStormshieldUsed, kPlayerDeath, kAmplifierCanInteract, kAttemptInteract, kOutpostWaveStart, kDeathEffects, kDyingState, kLegacyHudDraw, kGround57, kCreateBuildingActor };
-struct PendingBuildingPlacement { uintptr_t pc=0, buildingClass=0; float location[3]{}; bool valid=false; };
+struct PendingBuildingPlacement { uintptr_t pc=0, buildingClass=0; float location[3]{}; std::vector<uintptr_t> existingActors; bool valid=false; };
 PendingBuildingPlacement g_pendingBuildingPlacement;
 const struct {
     const char* path;
@@ -654,6 +654,12 @@ void BeforeEvent(int event,uintptr_t object,uintptr_t function,void* params) {
         g_pendingBuildingPlacement.pc=object;
         g_pendingBuildingPlacement.buildingClass=buildingClass;
         std::memcpy(g_pendingBuildingPlacement.location,reinterpret_cast<unsigned char*>(params)+12,sizeof(g_pendingBuildingPlacement.location));
+        for(uintptr_t actor:engine::FindAllA("BuildingSMActor")) {
+            if(!engine::IsLive(actor) || At<uint32_t>(actor,0xC)!=buildingClass) continue;
+            float location[3]{}; if(!engine::Location(actor,location)) continue;
+            const float dx=location[0]-g_pendingBuildingPlacement.location[0],dy=location[1]-g_pendingBuildingPlacement.location[1],dz=location[2]-g_pendingBuildingPlacement.location[2];
+            if(dx*dx+dy*dy+dz*dz<=256.f) g_pendingBuildingPlacement.existingActors.push_back(actor);
+        }
         g_pendingBuildingPlacement.valid=true;
     }
     if(event==kRestartPlayer&&params&&object==engine::GameMode()){
@@ -715,18 +721,21 @@ void AfterEvent(int event,uintptr_t object,uintptr_t function,void* params) {
         if(!pending.valid || pending.pc!=object || !engine::IsLive(pending.pc)) return;
         bool placed=false;
         for(uintptr_t actor:engine::FindAllA("BuildingSMActor")) {
-            if(!engine::IsLive(actor) || At<uint32_t>(actor,0xC)!=pending.buildingClass) continue;
+            if(!engine::IsLive(actor) || At<uint32_t>(actor,0xC)!=pending.buildingClass ||
+               std::find(pending.existingActors.begin(),pending.existingActors.end(),actor)!=pending.existingActors.end()) continue;
             float location[3]{};
             if(!engine::Location(actor,location)) continue;
             const float dx=location[0]-pending.location[0],dy=location[1]-pending.location[1],dz=location[2]-pending.location[2];
             if(dx*dx+dy*dy+dz*dz<=256.f) { placed=true; break; }
         }
         if(!placed) return; // Invalid placement: do not charge.
-        if(!player::ChargeBuildingMaterials(pending.pc,pending.buildingClass)) {
+        const bool freeBuild=player::BuildingMaterialsFree(pending.pc);
+        if(!freeBuild && !player::ChargeBuildingMaterials(pending.pc,pending.buildingClass)) {
             LOG("building: placed %s but the local material debit failed; zone snapshot will reconcile stock",
                 engine::Name(pending.buildingClass).c_str());
             return;
         }
+        if(freeBuild) { LOG("building: free-build mode; no material debit for %s",engine::Name(pending.buildingClass).c_str()); return; }
         const std::string material=player::BuildingMaterialName(pending.buildingClass);
         const std::string account=backend::AccountId(pending.pc);
         if(account.size()==32 && !material.empty()) {
