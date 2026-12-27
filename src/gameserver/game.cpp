@@ -172,7 +172,9 @@ using engine::At;
 namespace {
 enum Event { kNone, kMatchState, kRestartPlayer, kHudEnterState, kPickup, kExecuteItem, kConsoleCommand, kWorldTick,
              kHudZoneCompleted, kCraftRequest, kDisassembleRequest, kSwapRequest, kEquipRequest, kBuildingDamaged,
-             kLeaveZone, kLeaveOutpost, kLeaveOutpostConfirmed, kStormshieldUsed, kPlayerDeath, kAmplifierCanInteract, kAttemptInteract, kOutpostWaveStart, kDeathEffects, kDyingState, kLegacyHudDraw, kGround57 };
+             kLeaveZone, kLeaveOutpost, kLeaveOutpostConfirmed, kStormshieldUsed, kPlayerDeath, kAmplifierCanInteract, kAttemptInteract, kOutpostWaveStart, kDeathEffects, kDyingState, kLegacyHudDraw, kGround57, kCreateBuildingActor };
+struct PendingBuildingPlacement { uintptr_t pc=0, buildingClass=0; float location[3]{}; std::vector<uintptr_t> existingActors; bool valid=false; };
+PendingBuildingPlacement g_pendingBuildingPlacement;
 const struct {
     const char* path;
     Event event;
@@ -184,6 +186,7 @@ const struct {
     { "/Game/UI/Master_Layouts/NewHUD.NewHUD_C.OnEnterState", kHudEnterState },
     { "/Game/Effects/Fort_Effects/Gameplay/Pickups/B_Pickups.B_Pickups_C.OnAboutToEnterBackpack", kPickup },
     { "/Script/FortniteGame.FortPlayerController.ServerExecuteInventoryItem", kExecuteItem },
+    { "/Script/FortniteGame.FortPlayerController.ServerCreateBuildingActor", kCreateBuildingActor },
     // The console's way into the DLL: `cheatscript <command>` (its native body only looks up an ini section).
     { "/Script/FortniteGame.FortCheatManager.CheatScript", kConsoleCommand },
     // Actor ticks are world-tick time: the end of the zone changes the HUD and travels only from here.
@@ -637,6 +640,28 @@ bool DeferLeaveEvent(int event,uintptr_t object){
     return (event==kLeaveZone||event==kLeaveOutpost)&&!net::IsClient()&&object==engine::LocalPlayerController()&&IsZone(engine::GameMode());
 }
 void BeforeEvent(int event,uintptr_t object,uintptr_t function,void* params) {
+    if(event==kCreateBuildingActor) {
+        g_pendingBuildingPlacement = {};
+        if(net::IsClient() || !params || !engine::IsLive(object) || !engine::IsA(object,"FortPlayerController")) return;
+        const uintptr_t buildingClass = At<uint32_t>(reinterpret_cast<uintptr_t>(params),0);
+        const std::string material = player::BuildingMaterialName(buildingClass);
+        if(material.empty() || !player::CanBuildWithMaterials(object,buildingClass)) {
+            At<uint32_t>(reinterpret_cast<uintptr_t>(params),0)=0; // The native RPC rejects a null build class.
+            LOG("building: placement refused for %s; material %s is unavailable or the class is unsupported",
+                engine::Name(buildingClass).c_str(), material.empty()?"unknown":material.c_str());
+            return;
+        }
+        g_pendingBuildingPlacement.pc=object;
+        g_pendingBuildingPlacement.buildingClass=buildingClass;
+        std::memcpy(g_pendingBuildingPlacement.location,reinterpret_cast<unsigned char*>(params)+12,sizeof(g_pendingBuildingPlacement.location));
+        for(uintptr_t actor:engine::FindAllA("BuildingSMActor")) {
+            if(!engine::IsLive(actor) || At<uint32_t>(actor,0xC)!=buildingClass) continue;
+            float location[3]{}; if(!engine::Location(actor,location)) continue;
+            const float dx=location[0]-g_pendingBuildingPlacement.location[0],dy=location[1]-g_pendingBuildingPlacement.location[1],dz=location[2]-g_pendingBuildingPlacement.location[2];
+            if(dx*dx+dy*dy+dz*dz<=256.f) g_pendingBuildingPlacement.existingActors.push_back(actor);
+        }
+        g_pendingBuildingPlacement.valid=true;
+    }
     if(event==kRestartPlayer&&params&&object==engine::GameMode()){
         auto f=otsafety::FieldOf(function,"NewPlayer","ObjectProperty",4);
         if(f){auto pc=mem::ReadOr<uint32_t>(reinterpret_cast<uintptr_t>(params)+f.off);if(pc&&pc==engine::LocalPlayerController())endzone::BlockRestart56(pc);}
@@ -690,6 +715,40 @@ static void DrawLegacyClock32(uintptr_t hud,uintptr_t eventFn,void* params){
     }
 }
 void AfterEvent(int event,uintptr_t object,uintptr_t function,void* params) {
+    if(event==kCreateBuildingActor) {
+        const auto pending=g_pendingBuildingPlacement;
+        g_pendingBuildingPlacement={};
+        if(!pending.valid || pending.pc!=object || !engine::IsLive(pending.pc)) return;
+        bool placed=false;
+        for(uintptr_t actor:engine::FindAllA("BuildingSMActor")) {
+            if(!engine::IsLive(actor) || At<uint32_t>(actor,0xC)!=pending.buildingClass ||
+               std::find(pending.existingActors.begin(),pending.existingActors.end(),actor)!=pending.existingActors.end()) continue;
+            float location[3]{};
+            if(!engine::Location(actor,location)) continue;
+            const float dx=location[0]-pending.location[0],dy=location[1]-pending.location[1],dz=location[2]-pending.location[2];
+            if(dx*dx+dy*dy+dz*dz<=256.f) { placed=true; break; }
+        }
+        if(!placed) return; // Invalid placement: do not charge.
+        const bool freeBuild=player::BuildingMaterialsFree(pending.pc);
+        if(!freeBuild && !player::ChargeBuildingMaterials(pending.pc,pending.buildingClass)) {
+            LOG("building: placed %s but the local material debit failed; zone snapshot will reconcile stock",
+                engine::Name(pending.buildingClass).c_str());
+            return;
+        }
+        if(freeBuild) { LOG("building: free-build mode; no material debit for %s",engine::Name(pending.buildingClass).c_str()); return; }
+        const std::string material=player::BuildingMaterialName(pending.buildingClass);
+        const std::string account=backend::AccountId(pending.pc);
+        if(account.size()==32 && !material.empty()) {
+            // The backend route is the profile-level ledger. The live inventory was charged above;
+            // the ordered zone snapshot later writes that exact balance rather than charging twice.
+            const std::string body="{\"accountId\":\""+account+"\",\"placed\":[{\"name\":\"itemdata.wall_"+material+"\",\"cost\":{\""+material+"\":10}}]}";
+            backend::Put(L"/fortnite/api/game/v2/ot65/zone/build",body,[](int status,const std::string& response){
+                if(status!=200) LOG("building: backend cost ledger returned HTTP %d: %s",status,response.substr(0,180).c_str());
+            });
+        }
+        LOG("building: charged 10 %s for %s",material.c_str(),engine::Name(pending.buildingClass).c_str());
+        return;
+    }
     if(event==kGround57){
         // Native movement-mode transition/landing only, no periodic position reads.
         if(object&&object==g_zone.releasedPawn&&DeathReady(object)&&engine::IsLive(object)){

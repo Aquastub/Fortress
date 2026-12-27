@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   windows-x86:
@@ -42,17 +42,40 @@ jobs:
           if (!(Test-Path "out/injector.exe")) { throw "injector.exe was not produced" }
           if (!(Test-Path "out/polish58-v1.built")) { throw "Build marker was not produced" }
 
-      - name: Package native binaries
+      - name: Package native binaries and checksum
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path package | Out-Null
           Copy-Item out/gameserver.dll,out/injector.exe,out/polish58-v1.built package/
           Compress-Archive -Path package/* -DestinationPath FortressGame-Windows-x86.zip
+          $hash = (Get-FileHash -Algorithm SHA256 FortressGame-Windows-x86.zip).Hash.ToLowerInvariant()
+          "$hash  FortressGame-Windows-x86.zip" | Set-Content -NoNewline -Encoding ascii FortressGame-Windows-x86.zip.sha256
 
-      - name: Upload Windows build
+      - name: Upload Windows build artifact
         uses: actions/upload-artifact@v4
         with:
           name: FortressGame-Windows-x86
-          path: FortressGame-Windows-x86.zip
+          path: |
+            FortressGame-Windows-x86.zip
+            FortressGame-Windows-x86.zip.sha256
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish rolling CI release
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ci-latest
+          name: FortressGame - Latest CI Build
+          target_commitish: ${{ github.sha }}
+          prerelease: true
+          make_latest: false
+          draft: false
+          fail_on_unmatched_files: true
+          files: |
+            FortressGame-Windows-x86.zip
+            FortressGame-Windows-x86.zip.sha256
+          body: |
+            Automatically generated Windows x86 binaries for FortressGame.
+            The launcher downloads this build and verifies its SHA-256 checksum.
+            This rolling CI release is updated by successful builds on main.

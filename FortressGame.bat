@@ -35,31 +35,27 @@ if not exist "%BIN%\FortniteLauncher.exe" (
   echo The OT6.5 build isn't next to FortressGame: expected "%GAME%"
   goto end
 )
-if not exist "%LIMBO%out\injector.exe" (
-  echo No out\injector.exe: build FortressGame ^(build.bat^) or download a release.
-  goto end
-)
 rem The patch pak can't be rebuilt while the game has it open.
 tasklist /fi "imagename eq FortniteClient-Win64-Shipping.exe" | findstr /i "FortniteClient" >nul && (
   echo The game is already running - close it first.
   goto end
 )
-rem Hero expansion update 45 is source-only until the local x86 DLL is rebuilt.
-rem Never silently launch the previous DLL, including when extracted over an older copy.
-set "NEEDAMPBUILD="
-if not exist "%LIMBO%out\polish58-v1.built" set "NEEDAMPBUILD=1"
-if not exist "%LIMBO%out\gameserver.dll" set "NEEDAMPBUILD=1"
-if defined NEEDAMPBUILD (
-  echo Building FortressGame gameplay update 58...
-  call "%LIMBO%build.bat"
-  if errorlevel 1 (
-    echo Hotfix build failed. The old DLL will not be launched.
-    echo See UPDATE58_STATUS.md for prerequisites.
-    goto end
-  )
+rem Native binaries are built on GitHub Actions and downloaded here; this PC never compiles C++.
+echo Checking for the latest verified FortressGame native build...
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%LIMBO%tools\ensure-native-build.ps1"
+if errorlevel 1 goto end
+if not exist "%LIMBO%out\gameserver.dll" (
+  echo Verified gameserver.dll is missing.
+  goto end
 )
-if not exist "%LIMBO%out\polish58-v1.built" goto end
-if not exist "%LIMBO%out\gameserver.dll" goto end
+if not exist "%LIMBO%out\injector.exe" (
+  echo Verified injector.exe is missing.
+  goto end
+)
+if not exist "%LIMBO%out\polish58-v1.built" (
+  echo Verified native build marker is missing.
+  goto end
+)
 
 rem Node.js builds the patch pak (and runs the backend on the host's PC).
 call :node || goto end
