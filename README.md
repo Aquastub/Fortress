@@ -6,29 +6,33 @@ Source snapshot of the FortressGame restoration project, targeting Fortnite Onli
 
 - `src/` — native game server and injector sources.
 - `Fortress-Backend/` — Node.js backend, game data and tests.
-- `tools/` — patch, inspection and development utilities.
-- `Build.bat` — Windows x86 build script.
+- `tools/` — patch, inspection and development utilities, including the automatic native-build updater.
+- `Build.bat` — optional local Windows x86 build script.
 - `FortressGame.bat` — game launcher.
-- `.github/workflows/` — automated native build and backend test workflows.
+- `.github/workflows/` — automated native build, artifact packaging and backend test workflows.
 
-## Get a prebuilt Windows x86 build (no local MSVC required)
+## Native builds — no local MSVC required
 
-1. Open the repository's [Actions](https://github.com/Aquastub/Fortress/actions) page.
-2. Select the latest successful **Build FortressGame** run for the branch you want.
-3. In the run's Artifacts section, download **FortressGame-Windows-x86**.
-4. Extract the ZIP. It contains `gameserver.dll`, `injector.exe`, and the build marker.
+The launcher does **not** compile C++ on the player's PC. A successful build on `main` runs on a GitHub-hosted Windows runner, provisions MSVC x86 there, compiles `gameserver.dll` and `injector.exe`, verifies the outputs, packages them and updates the rolling prerelease named **FortressGame - Latest CI Build** (tag `ci-latest`).
 
-The Windows x86 workflow provisions the MSVC toolchain on the GitHub-hosted runner, compiles both native binaries, verifies the outputs, packages them, and uploads the ZIP automatically. You do not need Visual Studio or MSVC installed on your own PC just to obtain the binaries. Workflow artifacts are temporary (currently retained for 14 days); trigger a new run if an artifact has expired.
+When `FortressGame.bat` starts, it downloads the latest CI package from that release, verifies the ZIP against its SHA-256 sidecar, checks that all required files are present, and installs the binaries into `out/`. If GitHub cannot provide a verified build, the launcher stops rather than compiling locally or launching an unverified old DLL.
 
-The build can be started manually from Actions using **Build FortressGame** → **Run workflow**. Pushes and pull requests affecting `src/**`, `Build.bat`, or the build workflow also trigger it.
+Pull-request builds still upload a temporary `FortressGame-Windows-x86` Actions artifact for validation. Only successful builds on `main` update the rolling release consumed by the launcher.
 
-## Local setup (optional)
+You can also inspect the [Actions builds](https://github.com/Aquastub/Fortress/actions) and [rolling CI release](https://github.com/Aquastub/Fortress/releases/tag/ci-latest).
 
-A local native build still requires Windows, Node.js 18 or later, and Visual Studio Build Tools with Desktop development with C++ (MSVC x86 and Windows SDK). Run `Build.bat` to create `out/gameserver.dll` and `out/injector.exe`. The script rebuilds both outputs on every run so an older injector cannot silently survive a newer source build.
+## Local setup
 
-Place your separately obtained compatible game installation beside this repository under the name `Fortnite (2252016-3240987)`, as expected by the supplied launcher. Then run `FortressGame.bat`. The launcher can install backend dependencies and create local settings on first launch. If you have an existing backend, keep its local data and settings; the launcher may prefer a sibling backend directory over the bundled source.
+1. Install Node.js 18 or later. No Visual Studio or MSVC installation is needed to run a published build.
+2. Place your separately obtained compatible game installation beside this repository under the name `Fortnite (2252016-3240987)`, as expected by the supplied launcher.
+3. Run `FortressGame.bat`. It obtains the verified native binaries automatically, builds the game patch pak, and starts or connects to the backend.
+4. If hosting locally, keep the backend folder next to FortressGame. The launcher can install backend dependencies and create local settings on first launch. Preserve existing backend `data/` and `.env` files when updating.
 
 Run backend tests from `Fortress-Backend` with `npm install` followed by `npm test`.
+
+## Optional local native development
+
+Developers who intentionally want to compile from source can install Visual Studio Build Tools with Desktop development with C++ (MSVC x86 and Windows SDK), then run `Build.bat`. This is not part of the normal launcher or hotfix process.
 
 ## Repository hygiene
 
